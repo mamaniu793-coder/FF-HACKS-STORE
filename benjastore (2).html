@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BenjaStore - Archivos Gaming Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1147 50%, #2d1b3d 100%);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Nieve animada */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 1;
+            color: #fff;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 14, 39, 0.9);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #00ff88;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #00ff88, #00d4ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #00d4ff;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Instrucciones */
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2);
+        }
+
+        .instructions h2 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .instructions ol {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-info {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .contact-info strong {
+            color: #00d4ff;
+        }
+
+        /* Productos Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(255, 0, 255, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(255, 0, 255, 0.4);
+            border-color: #00ff88;
+        }
+
+        .product-card h3 {
+            color: #ff00ff;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .product-card .price {
+            font-size: 2em;
+            color: #00ff88;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .product-card .description {
+            color: #ccc;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        /* Key Section dentro de cada producto */
+        .key-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .key-section h4 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .key-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .verify-btn {
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            color: #000;
+        }
+
+        .verify-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #ff00ff, #ff0080);
+            color: #fff;
+            display: none;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.5);
+        }
+
+        .message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .message.error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0040;
+            color: #ff0040;
+        }
+
+        /* Sistema de Usuario */
+        .user-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2);
+        }
+
+        .user-section h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+
+        .user-logged {
+            display: none;
+        }
+
+        .user-info {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-info span {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #ff0040, #ff4080);
+            color: #fff;
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        .register-form, .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .switch-auth {
+            background: transparent;
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+        }
+
+        .switch-auth:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Sistema de Comentarios */
+        .comments-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comments-section h4 {
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+
+        .comment-form {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .rating-stars span {
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+
+        .rating-stars span.active,
+        .rating-stars span:hover {
+            color: #ffd700;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            outline: none;
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        textarea:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .submit-comment-btn {
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            margin-top: 10px;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .comment-user {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .comment-rating {
+            color: #ffd700;
+        }
+
+        .comment-text {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .comment-date {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+
+        .no-comments {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .login-required {
+            text-align: center;
+            color: #00d4ff;
+            padding: 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 8px;
+            border: 2px solid #00d4ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nieve -->
+    <div id="snow"></div>
+
+    <header>
+        <h1>🎮 FF HACKS STORE 🎄</h1>
+        <p class="subtitle">Archivos Gaming Premium - Navidad 2025</p>
+    </header>
+
+    <div class="container">
+        <!-- Sistema de Usuario -->
+        <div class="user-section">
+            <h2>👤 Mi Cuenta</h2>
+            
+            <!-- Usuario no logueado -->
+            <div id="userNotLogged">
+                <div id="loginForm" style="display: block;">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">Iniciar Sesión</h3>
+                    <form class="login-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label>Usuario</label>
+                            <input type="text" id="loginUsername" placeholder="Tu usuario">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="loginPassword" placeholder="Tu contraseña">
+                        </div>
+                        <div class="auth-buttons">
+                            <button class="verify-btn" onclick="loginUser()">Iniciar Sesión</button>
+                            <button class="switch-auth" onclick="toggleAuthForm()">¿No tienes cuenta? Regístrate</button>
+                        </div>
+                        <div class="message" id="loginMessage"></div>
+                    </form>
+                </div>
+
+                <div id="registerForm" style="display: none;">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">Crear Cuenta</h3>
+                    <form class="register-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label>Nombre de Usuario</label>
+                            <input type="text" id="regUsername" placeholder="Elige un nombre de usuario" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="regPassword" placeholder="Crea una contraseña" minlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar Contraseña</label>
+                            <input type="password" id="regPasswordConfirm" placeholder="Confirma tu contraseña">
+                        </div>
+                        <div class="auth-buttons">
+                            <button class="verify-btn" onclick="registerUser()">Registrarse</button>
+                            <button class="switch-auth" onclick="toggleAuthForm()">¿Ya tienes cuenta? Inicia sesión</button>
+                        </div>
+                        <div class="message" id="registerMessage"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Usuario logueado -->
+            <div id="userLogged" class="user-logged">
+                <div class="user-info">
+                    <span>👤 Bienvenido, <span id="currentUsername"></span>!</span>
+                    <button class="logout-btn" onclick="logoutUser()">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="instructions">
+            <h2>📋 ¿Cómo Comprar?</h2>
+            <ol>
+                <li>✅ Elige el archivo que deseas comprar</li>
+                <li>💸 Realiza el pago por alguno de estos medios:</li>
+                <ul style="list-style: none; margin: 10px 0 10px 40px;">
+                    <li>💰 <strong style="color: #00ff88;">Transferencia/Naranja X:</strong> Alias Uli24G</li>
+                    <li>🌐 <strong style="color: #00d4ff;">PayPal:</strong> Consultar por WhatsApp</li>
+                </ul>
+                <li>📱 Envía el comprobante por WhatsApp al: <strong style="color: #00d4ff;">+543884889870</strong></li>
+                <li>🔑 Recibirás tu KEY única para descargar</li>
+                <li>⬇️ Ingresa tu KEY en el producto correspondiente y descarga</li>
+            </ol>
+            <div class="contact-info">
+                <strong>📞 Contacto WhatsApp:</strong> +543884889870<br>
+                <strong>💰 Alias Naranja X:</strong> Uli24G<br>
+                <strong>🌐 PayPal:</strong> Consultar por WhatsApp
+            </div>
+        </div>
+
+        <!-- Productos -->
+        <div class="products-grid">
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <h3>🎯 Holograma + Wallhack Gloo</h3>
+                <p class="description">Pack completo con holograma y wallhack para Free Fire. Visualiza enemigos a través de paredes y domina el juego.</p>
+                <div class="price">$6.000 ARS</div>
+                
+                <div class="key-section">
+                    <h4>🔑 Ingresa tu KEY</h4>
+                    <div class="key-input-group">
+                        <input type="text" id="keyInput1" placeholder="KEY-XXXX-XXXX-XXXX" maxlength="19">
+                        <button class="verify-btn" onclick="verifyKey(1)">Verificar KEY</button>
+                        <button class="download-btn" id="downloadBtn1" onclick="downloadFile(1)">⬇️ Descargar Archivo</button>
+                        <div class="message" id="message1"></div>
+                    </div>
+                </div>
+
+                <!-- Sección de Comentarios -->
+                <div class="comments-section">
+                    <h4>💬 Comentarios y Calificaciones</h4>
+                    <div id="commentForm1"></div>
+                    <div class="comments-list" id="commentsList1"></div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <h3>👻 Holograma Normal</h3>
+                <p class="description">Sistema de hologramas clásico y efectivo. Visualiza enemigos con precisión y mejora tu gameplay sin complicaciones.</p>
+                <div class="price">$4.000 ARS</div>
+                
+                <div class="key-section">
+                    <h4>🔑 Ingresa tu KEY</h4>
+                    <div class="key-input-group">
+                        <input type="text" id="keyInput2" placeholder="KEY-XXXX-XXXX-XXXX" maxlength="19">
+                        <button class="verify-btn" onclick="verifyKey(2)">Verificar KEY</button>
+                        <button class="download-btn" id="downloadBtn2" onclick="downloadFile(2)">⬇️ Descargar Archivo</button>
+                        <div class="message" id="message2"></div>
+                    </div>
+                </div>
+
+                <!-- Sección de Comentarios -->
+                <div class="comments-section">
+                    <h4>💬 Comentarios y Calificaciones</h4>
+                    <div id="commentForm2"></div>
+                    <div class="comments-list" id="commentsList2"></div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <h3>🎯 Aimbot 99%</h3>
+                <p class="description">El aimbot más preciso del mercado. Puntería perfecta garantizada. Domina cada partida con precisión extrema.</p>
+                <div class="price">$3.500 ARS</div>
+                
+                <div class="key-section">
+                    <h4>🔑 Ingresa tu KEY</h4>
+                    <div class="key-input-group">
+                        <input type="text" id="keyInput3" placeholder="KEY-XXXX-XXXX-XXXX" maxlength="19">
+                        <button class="verify-btn" onclick="verifyKey(3)">Verificar KEY</button>
+                        <button class="download-btn" id="downloadBtn3" onclick="downloadFile(3)">⬇️ Descargar Archivo</button>
+                        <div class="message" id="message3"></div>
+                    </div>
+                </div>
+
+                <!-- Sección de Comentarios -->
+                <div class="comments-section">
+                    <h4>💬 Comentarios y Calificaciones</h4>
+                    <div id="commentForm3"></div>
+                    <div class="comments-list" id="commentsList3"></div>
+                </div>
+            </div>
+
+            <!-- Producto 4 NUEVO -->
+            <div class="product-card">
+                <h3>⚡ Fake Lag + Teleport</h3>
+                <p class="description">Combo definitivo de movimiento. Confunde a tus enemigos con lag falso y teletransportación. Sé impredecible e imparable.</p>
+                <div class="price">$3.000 ARS</div>
+                
+                <div class="key-section">
+                    <h4>🔑 Ingresa tu KEY</h4>
+                    <div class="key-input-group">
+                        <input type="text" id="keyInput4" placeholder="KEY-XXXX-XXXX-XXXX" maxlength="19">
+                        <button class="verify-btn" onclick="verifyKey(4)">Verificar KEY</button>
+                        <button class="download-btn" id="downloadBtn4" onclick="downloadFile(4)">⬇️ Descargar Archivo</button>
+                        <div class="message" id="message4"></div>
+                    </div>
+                </div>
+
+                <!-- Sección de Comentarios -->
+                <div class="comments-section">
+                    <h4>💬 Comentarios y Calificaciones</h4>
+                    <div id="commentForm4"></div>
+                    <div class="comments-list" id="commentsList4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Esperar a que el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+        });
+
+        // Keys predefinidas para cada producto
+        const productKeys = {
+            1: [
+                'K1A2-B3C4-D5E6-F7G8', 'K1H9-I0J1-K2L3-M4N5', 'K1O6-P7Q8-R9S0-T1U2',
+                'K1V3-W4X5-Y6Z7-A8B9', 'K1C0-D1E2-F3G4-H5I6', 'K1J7-K8L9-M0N1-O2P3',
+                'K1Q4-R5S6-T7U8-V9W0', 'K1X1-Y2Z3-A4B5-C6D7', 'K1E8-F9G0-H1I2-J3K4',
+                'K1L5-M6N7-O8P9-Q0R1', 'K1S2-T3U4-V5W6-X7Y8', 'K1Z9-A0B1-C2D3-E4F5',
+                'K1G6-H7I8-J9K0-L1M2', 'K1N3-O4P5-Q6R7-S8T9', 'K1U0-V1W2-X3Y4-Z5A6',
+                'K1B7-C8D9-E0F1-G2H3', 'K1I4-J5K6-L7M8-N9O0'
+            ],
+            2: [
+                'K2A1-B2C3-D4E5-F6G7', 'K2H8-I9J0-K1L2-M3N4', 'K2O5-P6Q7-R8S9-T0U1',
+                'K2V2-W3X4-Y5Z6-A7B8', 'K2C9-D0E1-F2G3-H4I5', 'K2J6-K7L8-M9N0-O1P2',
+                'K2Q3-R4S5-T6U7-V8W9', 'K2X0-Y1Z2-A3B4-C5D6', 'K2E7-F8G9-H0I1-J2K3',
+                'K2L4-M5N6-O7P8-Q9R0', 'K2S1-T2U3-V4W5-X6Y7', 'K2Z8-A9B0-C1D2-E3F4',
+                'K2G5-H6I7-J8K9-L0M1', 'K2N2-O3P4-Q5R6-S7T8', 'K2U9-V0W1-X2Y3-Z4A5',
+                'K2B6-C7D8-E9F0-G1H2', 'K2I3-J4K5-L6M7-N8O9'
+            ],
+            3: [
+                'K3A0-B1C2-D3E4-F5G6', 'K3H7-I8J9-K0L1-M2N3', 'K3O4-P5Q6-R7S8-T9U0',
+                'K3V1-W2X3-Y4Z5-A6B7', 'K3C8-D9E0-F1G2-H3I4', 'K3J5-K6L7-M8N9-O0P1',
+                'K3Q2-R3S4-T5U6-V7W8', 'K3X9-Y0Z1-A2B3-C4D5', 'K3E6-F7G8-H9I0-J1K2',
+                'K3L3-M4N5-O6P7-Q8R9', 'K3S0-T1U2-V3W4-X5Y6', 'K3Z7-A8B9-C0D1-E2F3',
+                'K3G4-H5I6-J7K8-L9M0', 'K3N1-O2P3-Q4R5-S6T7', 'K3U8-V9W0-X1Y2-Z3A4',
+                'K3B5-C6D7-E8F9-G0H1', 'K3I2-J3K4-L5M6-N7O8'
+            ],
+            4: [
+                'K4A9-B8C7-D6E5-F4G3', 'K4H2-I1J0-K9L8-M7N6', 'K4O5-P4Q3-R2S1-T0U9',
+                'K4V8-W7X6-Y5Z4-A3B2', 'K4C1-D0E9-F8G7-H6I5', 'K4J4-K3L2-M1N0-O9P8',
+                'K4Q7-R6S5-T4U3-V2W1', 'K4X0-Y9Z8-A7B6-C5D4', 'K4E3-F2G1-H0I9-J8K7',
+                'K4L6-M5N4-O3P2-Q1R0', 'K4S9-T8U7-V6W5-X4Y3', 'K4Z2-A1B0-C9D8-E7F6',
+                'K4G5-H4I3-J2K1-L0M9', 'K4N8-O7P6-Q5R4-S3T2', 'K4U1-V0W9-X8Y7-Z6A5',
+                'K4B4-C3D2-E1F0-G9H8', 'K4I7-J6K5-L4M3-N2O1', 'K4P0-Q9R8-S7T6-U5V4',
+                'K4W3-X2Y1-Z0A9-B8C7', 'K4D6-E5F4-G3H2-I1J0', 'K4K9-L8M7-N6O5-P4Q3',
+                'K4R2-S1T0-U9V8-W7X6', 'K4Y5-Z4A3-B2C1-D0E9', 'K4F8-G7H6-I5J4-K3L2',
+                'K4M1-N0O9-P8Q7-R6S5', 'K4T4-U3V2-W1X0-Y9Z8', 'K4A7-B6C5-D4E3-F2G1',
+                'K4H0-I9J8-K7L6-M5N4', 'K4O3-P2Q1-R0S9-T8U7', 'K4V6-W5X4-Y3Z2-A1B0',
+                'K4C9-D8E7-F6G5-H4I3', 'K4J2-K1L0-M9N8-O7P6', 'K4Q5-R4S3-T2U1-V0W9',
+                'K4X8-Y7Z6-A5B4-C3D2', 'K4E1-F0G9-H8I7-J6K5', 'K4L4-M3N2-O1P0-Q9R8',
+                'K4S7-T6U5-V4W3-X2Y1', 'K4Z0-A9B8-C7D6-E5F4', 'K4G3-H2I1-J0K9-L8M7',
+                'K4N6-O5P4-Q3R2-S1T0', 'K4U9-V8W7-X6Y5-Z4A3'
+            ]
+        };
+
+        // Inicializar todo
+        function init() {
+            initKeys();
+            createSnow();
+            setupEventListeners();
+            checkUserLogin();
+            loadAllComments();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            for (let i = 1; i <= 4; i++) {
+                const input = document.getElementById('keyInput' + i);
+                if (input) {
+                    input.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            verifyKey(i);
+                        }
+                    });
+                }
+            }
+        }
+
+        // Inicializar sistema de keys
+        function initKeys() {
+            try {
+                if (!localStorage.getItem('benjastore_keys')) {
+                    const keysData = {};
+                    for (let product in productKeys) {
+                        productKeys[product].forEach(key => {
+                            keysData[key] = {
+                                used: false,
+                                product: parseInt(product)
+                            };
+                        });
+                    }
+                    localStorage.setItem('benjastore_keys', JSON.stringify(keysData));
+                }
+            } catch (e) {
+                console.error('Error al inicializar keys:', e);
+            }
+        }
+
+        // Verificar key
+        function verifyKey(productId) {
+            const input = document.getElementById('keyInput' + productId);
+            const message = document.getElementById('message' + productId);
+            const downloadBtn = document.getElementById('downloadBtn' + productId);
+            
+            if (!input || !message || !downloadBtn) return;
+            
+            const keyValue = input.value.trim().toUpperCase();
+            
+            if (!keyValue) {
+                showMessage(productId, 'Por favor ingresa una KEY', 'error');
+                return;
+            }
+
+            try {
+                const keysData = JSON.parse(localStorage.getItem('benjastore_keys') || '{}');
+                
+                if (keysData[keyValue]) {
+                    if (keysData[keyValue].product !== productId) {
+                        showMessage(productId, '❌ Esta KEY no corresponde a este producto', 'error');
+                        downloadBtn.style.display = 'none';
+                    } else if (keysData[keyValue].used) {
+                        showMessage(productId, '❌ KEY YA USADA - Esta key ya fue utilizada', 'error');
+                        downloadBtn.style.display = 'none';
+                    } else {
+                        showMessage(productId, '✅ KEY VÁLIDA - Haz clic en el botón para descargar', 'success');
+                        downloadBtn.style.display = 'block';
+                        downloadBtn.dataset.key = keyValue;
+                    }
+                } else {
+                    showMessage(productId, '❌ KEY INCORRECTA - Verifica tu key o contacta al vendedor', 'error');
+                    downloadBtn.style.display = 'none';
+                }
+            } catch (e) {
+                console.error('Error al verificar key:', e);
+                showMessage(productId, '❌ Error al verificar la key', 'error');
+            }
+        }
+
+        // Descargar archivo
+        function downloadFile(productId) {
+            const downloadBtn = document.getElementById('downloadBtn' + productId);
+            if (!downloadBtn) return;
+            
+            const key = downloadBtn.dataset.key;
+            
+            try {
+                const keysData = JSON.parse(localStorage.getItem('benjastore_keys') || '{}');
+                keysData[key].used = true;
+                localStorage.setItem('benjastore_keys', JSON.stringify(keysData));
+
+                const links = {
+                    1: 'https://www.mediafire.com/file/33mdxqrsp54fh7r/HOLOGRAMAS%252BWALLHACK_GLOO_FF_HACKS_STORE.zip/file',
+                    2: 'https://www.mediafire.com/file/c4t6w8tei4dmise/HOLOGRAMA_NORMAL_FF_HACKS_STORE.zip/file',
+                    3: 'https://www.mediafire.com/file/osinda6nu9bo3b9/AIMBOT_99%2525_FF_HACKS_STORE.zip/file',
+                    4: 'https://www.mediafire.com/file/m1en6bacy8dm87y/FAKE_LAG%252BTELEPORT_FF_HACKS_STORE.zip/file'
+                };
+
+                window.open(links[productId], '_blank');
+                
+                showMessage(productId, '✅ Descarga iniciada! Tu KEY ha sido marcada como usada.', 'success');
+                downloadBtn.style.display = 'none';
+                
+                const input = document.getElementById('keyInput' + productId);
+                if (input) input.value = '';
+            } catch (e) {
+                console.error('Error al descargar:', e);
+                showMessage(productId, '❌ Error al procesar la descarga', 'error');
+            }
+        }
+
+        // Mostrar mensaje
+        function showMessage(productId, text, type) {
+            const message = document.getElementById('message' + productId);
+            message.textContent = text;
+            message.className = 'message ' + type;
+            message.style.display = 'block';
+        }
+
+        // Crear nieve
+        function createSnow() {
+            const snow = document.getElementById('snow');
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snow.appendChild(snowflake);
+            }
+        }
+
+        // ========== SISTEMA DE USUARIOS ==========
+        
+        function toggleAuthForm() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+            }
+        }
+
+        function registerUser() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            const message = document.getElementById('registerMessage');
+
+            if (!username || !password || !passwordConfirm) {
+                showAuthMessage('registerMessage', 'Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            if (username.length < 3) {
+                showAuthMessage('registerMessage', 'El usuario debe tener al menos 3 caracteres', 'error');
+                return;
+            }
+
+            if (password.length < 4) {
+                showAuthMessage('registerMessage', 'La contraseña debe tener al menos 4 caracteres', 'error');
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                showAuthMessage('registerMessage', 'Las contraseñas no coinciden', 'error');
+                return;
+            }
+
+            try {
+                const users = JSON.parse(localStorage.getItem('ffhacks_users') || '{}');
+                
+                if (users[username]) {
+                    showAuthMessage('registerMessage', 'Este usuario ya existe', 'error');
+                    return;
+                }
+
+                users[username] = {
+                    password: password,
+                    registeredAt: new Date().toISOString()
+                };
+
+                localStorage.setItem('ffhacks_users', JSON.stringify(users));
+                showAuthMessage('registerMessage', '✅ Cuenta creada exitosamente! Ya puedes iniciar sesión', 'success');
+                
+                setTimeout(() => {
+                    document.getElementById('regUsername').value = '';
+                    document.getElementById('regPassword').value = '';
+                    document.getElementById('regPasswordConfirm').value = '';
+                    toggleAuthForm();
+                }, 1500);
+            } catch (e) {
+                showAuthMessage('registerMessage', 'Error al crear la cuenta', 'error');
+            }
+        }
+
+        function loginUser() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showAuthMessage('loginMessage', 'Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            try {
+                const users = JSON.parse(localStorage.getItem('ffhacks_users') || '{}');
+                
+                if (!users[username]) {
+                    showAuthMessage('loginMessage', 'Usuario no encontrado', 'error');
+                    return;
+                }
+
+                if (users[username].password !== password) {
+                    showAuthMessage('loginMessage', 'Contraseña incorrecta', 'error');
+                    return;
+                }
+
+                localStorage.setItem('ffhacks_currentUser', username);
+                showAuthMessage('loginMessage', '✅ Iniciando sesión...', 'success');
+                
+                setTimeout(() => {
+                    checkUserLogin();
+                    loadAllComments();
+                }, 800);
+            } catch (e) {
+                showAuthMessage('loginMessage', 'Error al iniciar sesión', 'error');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('ffhacks_currentUser');
+            checkUserLogin();
+            loadAllComments();
+        }
+
+        function checkUserLogin() {
+            const currentUser = localStorage.getItem('ffhacks_currentUser');
+            const notLogged = document.getElementById('userNotLogged');
+            const logged = document.getElementById('userLogged');
+            const usernameSpan = document.getElementById('currentUsername');
+
+            if (currentUser) {
+                notLogged.style.display = 'none';
+                logged.style.display = 'block';
+                usernameSpan.textContent = currentUser;
+            } else {
+                notLogged.style.display = 'block';
+                logged.style.display = 'none';
+            }
+        }
+
+        function showAuthMessage(elementId, text, type) {
+            const message = document.getElementById(elementId);
+            message.textContent = text;
+            message.className = 'message ' + type;
+            message.style.display = 'block';
+            
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+
+        // ========== SISTEMA DE COMENTARIOS ==========
+
+        let currentRatings = {1: 0, 2: 0, 3: 0, 4: 0};
+
+        function loadAllComments() {
+            for (let i = 1; i <= 4; i++) {
+                loadCommentForm(i);
+                loadComments(i);
+            }
+        }
+
+        function loadCommentForm(productId) {
+            const formContainer = document.getElementById('commentForm' + productId);
+            const currentUser = localStorage.getItem('ffhacks_currentUser');
+
+            if (!currentUser) {
+                formContainer.innerHTML = '<div class="login-required">⚠️ Debes iniciar sesión para dejar un comentario</div>';
+                return;
+            }
+
+            formContainer.innerHTML = `
+                <div class="comment-form">
+                    <label style="color: #00d4ff; font-weight: bold; margin-bottom: 10px; display: block;">Deja tu comentario:</label>
+                    <div class="rating-stars" id="ratingStars${productId}">
+                        <span onclick="setRating(${productId}, 1)">★</span>
+                        <span onclick="setRating(${productId}, 2)">★</span>
+                        <span onclick="setRating(${productId}, 3)">★</span>
+                        <span onclick="setRating(${productId}, 4)">★</span>
+                        <span onclick="setRating(${productId}, 5)">★</span>
+                    </div>
+                    <textarea id="commentText${productId}" placeholder="Escribe tu opinión sobre este archivo..."></textarea>
+                    <button class="submit-comment-btn" onclick="submitComment(${productId})">📝 Publicar Comentario</button>
+                    <div class="message" id="commentMessage${productId}"></div>
+                </div>
+            `;
+        }
+
+        function setRating(productId, rating) {
+            currentRatings[productId] = rating;
+            const stars = document.querySelectorAll(`#ratingStars${productId} span`);
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function submitComment(productId) {
+            const currentUser = localStorage.getItem('ffhacks_currentUser');
+            const commentText = document.getElementById('commentText' + productId).value.trim();
+            const rating = currentRatings[productId];
+
+            if (!currentUser) {
+                showCommentMessage(productId, '⚠️ Debes iniciar sesión', 'error');
+                return;
+            }
+
+            if (!commentText) {
+                showCommentMessage(productId, 'Por favor escribe un comentario', 'error');
+                return;
+            }
+
+            if (rating === 0) {
+                showCommentMessage(productId, 'Por favor selecciona una calificación', 'error');
+                return;
+            }
+
+            try {
+                const comments = JSON.parse(localStorage.getItem('ffhacks_comments') || '{}');
+                
+                if (!comments[productId]) {
+                    comments[productId] = [];
+                }
+
+                const newComment = {
+                    user: currentUser,
+                    text: commentText,
+                    rating: rating,
+                    date: new Date().toISOString()
+                };
+
+                comments[productId].unshift(newComment);
+                localStorage.setItem('ffhacks_comments', JSON.stringify(comments));
+
+                showCommentMessage(productId, '✅ Comentario publicado exitosamente!', 'success');
+                document.getElementById('commentText' + productId).value = '';
+                currentRatings[productId] = 0;
+                setRating(productId, 0);
+                
+                setTimeout(() => {
+                    loadComments(productId);
+                }, 1000);
+            } catch (e) {
+                showCommentMessage(productId, 'Error al publicar comentario', 'error');
+            }
+        }
+
+        function loadComments(productId) {
+            const commentsList = document.getElementById('commentsList' + productId);
+            
+            try {
+                const comments = JSON.parse(localStorage.getItem('ffhacks_comments') || '{}');
+                const productComments = comments[productId] || [];
+
+                if (productComments.length === 0) {
+                    commentsList.innerHTML = '<div class="no-comments">No hay comentarios aún. ¡Sé el primero en opinar!</div>';
+                    return;
+                }
+
+                let html = '';
+                productComments.forEach(comment => {
+                    const date = new Date(comment.date);
+                    const formattedDate = date.toLocaleDateString('es-AR') + ' ' + date.toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'});
+                    const stars = '★'.repeat(comment.rating) + '☆'.repeat(5 - comment.rating);
+                    
+                    html += `
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-user">👤 ${comment.user}</span>
+                                <span class="comment-rating">${stars}</span>
+                            </div>
+                            <div class="comment-text">${comment.text}</div>
+                            <div class="comment-date">${formattedDate}</div>
+                        </div>
+                    `;
+                });
+
+                commentsList.innerHTML = html;
+            } catch (e) {
+                commentsList.innerHTML = '<div class="no-comments">Error al cargar comentarios</div>';
+            }
+        }
+
+        function showCommentMessage(productId, text, type) {
+            const message = document.getElementById('commentMessage' + productId);
+            message.textContent = text;
+            message.className = 'message ' + type;
+            message.style.display = 'block';
+            
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
